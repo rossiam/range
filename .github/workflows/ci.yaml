@@ -8,7 +8,39 @@ on:
   workflow_call:
 
 jobs:
+  npm-package:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Deno
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24.x
+
+      - name: Build npm package
+        run: deno run -A scripts/build_npm.ts
+
+      - name: Pack npm package
+        working-directory: npm
+        run: npm pack --pack-destination "$RUNNER_TEMP"
+
+      - name: Upload npm package
+        uses: actions/upload-artifact@v7
+        with:
+          name: npm-package
+          path: ${{ runner.temp }}/*.tgz
+          if-no-files-found: error
+
   node:
+    needs: npm-package
     runs-on: ubuntu-latest
 
     strategy:
@@ -29,6 +61,27 @@ jobs:
       # relies on native type stripping, unflagged since 22.18
       - name: Smoke test on Node ${{ matrix.node-version }}
         run: node smoke.ts
+
+      - name: Download npm package
+        uses: actions/download-artifact@v8
+        with:
+          name: npm-package
+          path: ${{ runner.temp }}/package
+
+      # installs the packed tarball into a throwaway project and runs the same
+      # smoke test against it, imported by package name the way a user would
+      - name: Smoke test the npm package on Node ${{ matrix.node-version }}
+        run: |
+          project="$RUNNER_TEMP/consumer"
+          mkdir "$project"
+          cd "$project"
+          npm init --yes > /dev/null
+          npm pkg set type=module
+          npm install "$RUNNER_TEMP"/package/*.tgz
+          sed "s#from './mod.ts'#from '@rossiam/range'#" "$GITHUB_WORKSPACE/smoke.ts" > smoke.ts
+          # fail loudly rather than silently testing nothing if the import moves
+          grep -q "from '@rossiam/range'" smoke.ts
+          node smoke.ts
 
   build:
     runs-on: ubuntu-latest

@@ -54,9 +54,6 @@ jobs:
       - name: Build npm package
         run: deno run -A scripts/build_npm.ts
 
-      - name: Smoke test the built package on Node
-        run: node --input-type=module -e "import { range } from './npm/esm/mod.js'; if ([...range(0, 3)].join() !== '0,1,2') throw new Error('bad build')"
-
       # authenticates through trusted publishing (OIDC), so no token secret is
       # needed, and npm attaches a provenance attestation automatically
       - name: Publish package
