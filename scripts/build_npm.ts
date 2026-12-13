@@ -37,9 +37,14 @@ await build({
 		version: denoConfig.version,
 		description: denoConfig.description,
 		license: denoConfig.license,
+		keywords: ['range', 'iterator', 'iterable', 'lazy', 'step', 'sequence'],
+		homepage: 'https://jsr.io/@rossiam/range',
 		repository: {
 			type: 'git',
 			url: 'git+https://github.com/rossiam/range.git',
+		},
+		bugs: {
+			url: 'https://github.com/rossiam/range/issues',
 		},
 		engines: {
 			node: '>=22',
