@@ -4,15 +4,19 @@
 	"description": "a small, lazy, immutable numeric range for TypeScript",
 	"license": "Apache-2.0",
 	"imports": {
+		"@deno/dnt": "jsr:@deno/dnt@^0.44.0",
 		"@std/assert": "jsr:@std/assert@^1.0.19"
 	},
 	"exports": {
 		".": "./mod.ts"
 	},
+	"exclude": [
+		"npm"
+	],
 	"publish": {
 		"include": [
 			"mod.ts",
-			"README.adoc",
+			"README.md",
 			"LICENSE"
 		]
 	},
