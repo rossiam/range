@@ -5,7 +5,11 @@ on:
       - 'v*'
 
 jobs:
+  ci:
+    uses: ./.github/workflows/ci.yaml
+
   publish:
+    needs: ci
     runs-on: ubuntu-latest
 
     permissions:
@@ -13,7 +17,8 @@ jobs:
       id-token: write
 
     steps:
-      - uses: actions/checkout@v7
+      - name: Checkout
+        uses: actions/checkout@v7
 
       - name: Set up Deno
         uses: denoland/setup-deno@v2

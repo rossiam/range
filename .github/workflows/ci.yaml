@@ -5,6 +5,7 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_call:
 
 jobs:
   build:
@@ -19,6 +20,14 @@ jobs:
         with:
           deno-version: v2.x
 
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24.x
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+
       - name: Check formatting
         run: deno fmt --check mod.ts
 
@@ -26,7 +35,34 @@ jobs:
         run: deno lint
 
       - name: Type check
-        run: deno check mod.ts mod_test.ts
+        run: deno check mod.ts mod_test.ts smoke.ts
 
       - name: Test
         run: deno test --doc
+
+      - name: Smoke test on Deno
+        run: deno run smoke.ts
+
+      - name: Smoke test on Node
+        run: node smoke.ts
+
+      - name: Smoke test on Bun
+        run: bun smoke.ts
+
+      - name: Smoke test in a browser
+        run: |
+          deno bundle --platform browser --output "$RUNNER_TEMP/smoke.js" smoke.ts
+          {
+            echo '<!doctype html><body><script type="module">'
+            cat "$RUNNER_TEMP/smoke.js"
+            echo '</script></body>'
+          } > "$RUNNER_TEMP/smoke.html"
+          google-chrome --headless --disable-gpu --no-sandbox \
+            --dump-dom "file://$RUNNER_TEMP/smoke.html" > "$RUNNER_TEMP/dom.html"
+          cat "$RUNNER_TEMP/dom.html"
+          # --dump-dom exits 0 even when the script throws, so the DOM is the
+          # verdict. Match the body element rather than the bare text: the
+          # script is inlined, so a failing run leaves its source (including
+          # the success string) in the dump, while a passing run replaces the
+          # whole body with the message.
+          grep -q '<body>smoke ok</body>' "$RUNNER_TEMP/dom.html"
