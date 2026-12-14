@@ -43,11 +43,11 @@ indexing and most `for` loops.
 Either end can be made inclusive or exclusive independently.
 
 ```ts
-[...range(0, 5)]                                 // [0, 1, 2, 3, 4]  (default)
-[...range(1, 5, { endInclusive: true })]         // [1, 2, 3, 4, 5]
-[...range(0, 5, { startInclusive: false })]      // [1, 2, 3, 4]
+([...range(0, 5)])                                 // [0, 1, 2, 3, 4]  (default)
+([...range(1, 5, { endInclusive: true })])         // [1, 2, 3, 4, 5]
+([...range(0, 5, { startInclusive: false })])      // [1, 2, 3, 4]
 
-[...range(0, 5, { startInclusive: false, endInclusive: true })]
+([...range(0, 5, { startInclusive: false, endInclusive: true })])
                                                  // [1, 2, 3, 4, 5]
 ```
 
@@ -56,17 +56,17 @@ Either end can be made inclusive or exclusive independently.
 Steps can be fractional or negative. A negative step counts down.
 
 ```ts
-[...range(0, 10, { step: 2 })]    // [0, 2, 4, 6, 8]
-[...range(0, 1, { step: 0.25 })]  // [0, 0.25, 0.5, 0.75]
-[...range(5, 0, { step: -1 })]    // [5, 4, 3, 2, 1]
+([...range(0, 10, { step: 2 })])    // [0, 2, 4, 6, 8]
+([...range(0, 1, { step: 0.25 })])  // [0, 0.25, 0.5, 0.75]
+([...range(5, 0, { step: -1 })])    // [5, 4, 3, 2, 1]
 ```
 
 A range that can never reach its end is simply empty — it is not an error:
 
 ```ts
-[...range(0, 5, { step: -1 })]  // []  (stepping away from the end)
-[...range(10, 1)]               // []  (end is behind the start)
-[...range(0, 3, { step: 10 })]  // [0] (one step overshoots)
+([...range(0, 5, { step: -1 })])  // []  (stepping away from the end)
+([...range(10, 1)])               // []  (end is behind the start)
+([...range(0, 3, { step: 10 })])  // [0] (one step overshoots)
 ```
 
 ## Mapping
@@ -76,12 +76,12 @@ iterating again re-runs the mapping, so a mapped value is as reusable as the
 range it came from.
 
 ```ts
-[...range(1, 4).map(num => num * num)]                        // [1, 4, 9]
-[...range(1, 4).map(num => num * num).map(num => `#${num}`)]    // ['#1', '#4', '#9']
+([...range(1, 4).map(num => num * num)])                        // [1, 4, 9]
+([...range(1, 4).map(num => num * num).map(num => `#${num}`)])  // ['#1', '#4', '#9']
 
 const labels = range(1, 4).map(num => `item ${num}`)
-[...labels]  // ['item 1', 'item 2', 'item 3']
-[...labels]  // ['item 1', 'item 2', 'item 3']  -- same again
+([...labels])  // ['item 1', 'item 2', 'item 3']
+([...labels])  // ['item 1', 'item 2', 'item 3']  -- same again
 ```
 
 Because it is lazy, mapping a large or unbounded range costs nothing until you
@@ -122,8 +122,8 @@ indexes.startInclusive               // true
 indexes.endInclusive                 // false
 indexes.minDifferenceConsideredEqual // 1e-9
 
-[...indexes] // [3, 4, 5]
-[...indexes] // [3, 4, 5]  -- iterating does not consume it
+([...indexes]) // [3, 4, 5]
+([...indexes]) // [3, 4, 5]  -- iterating does not consume it
 
 Object.isFrozen(indexes) // true
 indexes.start = 100      // TypeError in strict mode

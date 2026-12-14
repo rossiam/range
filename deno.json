@@ -27,5 +27,8 @@
 		"semiColons": false,
 		"proseWrap": "preserve",
 		"singleQuote": true
+	},
+	"test": {
+		"exclude": ["README.md"]
 	}
 }
