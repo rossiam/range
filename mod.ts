@@ -18,7 +18,7 @@
  */
 
 /**
- * Optional stuff that can be specified when creating a range.
+ * Options for {@link range}, all optional.
  */
 export type RangeOptions = {
 	/**
@@ -185,7 +185,7 @@ const mappable = <T>(iterate: () => Generator<T>): Mappable<T> =>
  * # Examples
  *
  * ```ts
- * import { assertEquals } from "jsr:@std/assert/equals"
+ * import { assertEquals } from 'jsr:@std/assert/equals'
  *
  * const indexes = range(3, 6)
  *
@@ -200,7 +200,7 @@ const mappable = <T>(iterate: () => Generator<T>): Mappable<T> =>
  * empty result always means the range is genuinely empty:
  *
  * ```ts
- * import { assertEquals } from "jsr:@std/assert/equals"
+ * import { assertEquals } from 'jsr:@std/assert/equals'
  *
  * assertEquals([...range(0, 5, { step: -1 })], []) // stepping away from the end
  * assertEquals([...range(10, 1)], []) // end is behind the start
@@ -211,7 +211,7 @@ const mappable = <T>(iterate: () => Generator<T>): Mappable<T> =>
  * stopped. Don't try to make an array out of one, though:
  *
  * ```ts
- * import { assertEquals } from "jsr:@std/assert/equals"
+ * import { assertEquals } from 'jsr:@std/assert/equals'
  *
  * const evens: number[] = []
  * for (const num of range(0, Infinity, { step: 2 })) {
@@ -222,8 +222,8 @@ const mappable = <T>(iterate: () => Generator<T>): Mappable<T> =>
  * assertEquals(evens, [0, 2, 4, 6, 8, 10])
  * ```
  *
- * @param start start index; must be finite
- * @param end end index; may be Infinity or -Infinity for an unbounded range
+ * @param start the value to count from; must be finite
+ * @param end the value to count toward; may be Infinity or -Infinity for an unbounded range
  * @param options less-common options
  * @returns an iterable range
  * @throws {RangeError} `step must be non-zero`, when `step` is `0`
