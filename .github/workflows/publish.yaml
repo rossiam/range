@@ -55,7 +55,11 @@ jobs:
         run: deno run -A scripts/build_npm.ts
 
       # authenticates through trusted publishing (OIDC), so no token secret is
-      # needed, and npm attaches a provenance attestation automatically
-      - name: Publish package
+      # needed, and npm attaches a provenance attestation automatically.
+      # Staged rather than published: the version only goes live once a
+      # maintainer approves it on npmjs.com with 2FA, so this workflow alone
+      # can never put a release in front of users, and the trusted publisher
+      # can be left allowing staging only.
+      - name: Stage package
         working-directory: npm
-        run: npm publish
+        run: npm stage publish
